@@ -1,0 +1,23 @@
+# .NET build output
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+
+# VS Code
+.vscode/
+
+# Test results
+TestResults/
+coverage/
+
+# Local environment files
+.env
+.env.*
+appsettings.Development.json
+
+# Logs
+*.log

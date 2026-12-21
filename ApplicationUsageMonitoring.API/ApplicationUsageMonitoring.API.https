@@ -1,0 +1,7 @@
+@host = http://localhost:5014
+
+### Get Application Usage Summary
+GET {{host}}/api/usage/summary
+Accept: application/json
+
+###
