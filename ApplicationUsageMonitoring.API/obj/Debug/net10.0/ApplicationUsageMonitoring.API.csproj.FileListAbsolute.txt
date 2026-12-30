@@ -213,3 +213,4 @@ C:\Users\827562\OneDrive - Cognizant\Desktop\watashiwa\ApplicationUsageMonitor\A
 C:\Users\827562\OneDrive - Cognizant\Desktop\watashiwa\ApplicationUsageMonitor\ApplicationUsageMonitoring.API\bin\Debug\net10.0\runtimes\win-x64\native\Microsoft.Data.SqlClient.SNI.dll
 C:\Users\827562\OneDrive - Cognizant\Desktop\watashiwa\ApplicationUsageMonitor\ApplicationUsageMonitoring.API\bin\Debug\net10.0\runtimes\win-x86\native\Microsoft.Data.SqlClient.SNI.dll
 C:\Users\827562\OneDrive - Cognizant\Desktop\watashiwa\ApplicationUsageMonitor\ApplicationUsageMonitoring.API\bin\Debug\net10.0\runtimes\win\lib\net9.0\System.Windows.Extensions.dll
+C:\Users\827562\OneDrive - Cognizant\Desktop\watashiwa\ApplicationUsageMonitor\ApplicationUsageMonitoring.API\obj\Debug\net10.0\ApplicationUsageMonitoring.API.sourcelink.json

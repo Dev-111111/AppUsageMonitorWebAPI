@@ -9,30 +9,64 @@ namespace ApplicationUsageMonitoring.API.Controllers;
 public class UsageController : ControllerBase
 {
     private readonly IUsageService _usageService;
+    private readonly ILogger<UsageController> _logger;
 
-    public UsageController(IUsageService usageService)
+    public UsageController(
+        IUsageService usageService,
+        ILogger<UsageController> logger)
     {
         _usageService = usageService;
+        _logger = logger;
     }
 
     [HttpGet("summary/{applicationId:int}")]
     public async Task<ActionResult<UsageSummaryDto>> GetUsageSummary(
-        int applicationId)
-    {
-        if (applicationId <= 0)
+        [FromRoute] int applicationId,
+        [FromQuery] DateTime? fromDate,
+        [FromQuery] DateTime? toDate,
+        CancellationToken cancellationToken)
         {
-            return BadRequest("Application ID must be greater than zero.");
+            var request = new UsageSummaryRequestDto
+            {
+                ApplicationId = applicationId,
+                FromDate = fromDate,
+                ToDate = toDate
+            };
+
+            if (!TryValidateModel(request))
+            {
+                return ValidationProblem(ModelState);
+            }
+
+            _logger.LogInformation(
+                "Fetching usage summary for ApplicationId: {ApplicationId}",
+                applicationId);
+
+            var summary = await _usageService.GetUsageSummaryAsync(
+                applicationId,
+                fromDate,
+                toDate,
+                cancellationToken);
+
+            if (summary == null)
+            {
+                return NotFound(
+                    $"Application with ID {applicationId} was not found.");
+            }
+
+            return Ok(summary);
         }
 
-        var summary = await _usageService
-            .GetUsageSummaryAsync(applicationId);
-
-        if (summary == null)
+        [HttpGet]
+    public async Task<ActionResult<PagedResultDto<UsageRecordDto>>>
+        GetUsageRecords(
+            [FromQuery] UsageFilterDto filter,
+            CancellationToken cancellationToken)
         {
-            return NotFound(
-                $"Application with ID {applicationId} was not found.");
-        }
+            var result = await _usageService.GetUsageRecordsAsync(
+                filter,
+                cancellationToken);
 
-        return Ok(summary);
-    }
+            return Ok(result);
+        }
 }
